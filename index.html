@@ -198,7 +198,7 @@ async function generateHorde(prompt) {
   const start = await fetch("https://stablehorde.net/api/v2/generate/async", {
     method: "POST", headers,
     body: JSON.stringify({ prompt, nsfw: true, censor_nsfw: false,
-      params: { width: 512, height: 768, steps: 25, n: 1 } })
+      params: { width: 512, height: 512, steps: 25, n: 1 } })
   }).then(r => r.json());
   if (!start.id) throw new Error(start.message || "Horde не принял задачу");
 
